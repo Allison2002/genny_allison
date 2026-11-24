@@ -212,3 +212,31 @@ body.portfolio-project-page .takeme-text { min-height: 0 !important; margin: 1.4
      All destinations remain available in the page and mobile header menu. */
   body.portfolio-project-page #side-nav { display: none !important; }
 }
+
+
+/* Align introduction copy with the centered thumbnail-card grid.
+   Applies only to original project intro pages containing a menu grid. */
+@media (min-width: 641px) {
+  body.portfolio-project-page main#projects .resume-summary:has(> .menu-grid) > h2,
+  body.portfolio-project-page main#projects .resume-summary:has(> .menu-grid) > h3,
+  body.portfolio-project-page main#projects .resume-summary:has(> .menu-grid) > p,
+  body.portfolio-project-page main#projects .resume-summary:has(> .menu-grid) > ul,
+  body.portfolio-project-page main#projects .resume-summary:has(> .menu-grid) > ol,
+  body.portfolio-project-page main#projects .resume-summary:has(> .menu-grid) > .takeme-text {
+    width: min(100%, 640px) !important;
+    max-width: 640px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  body.portfolio-project-page main#projects .resume-summary:has(> .menu-grid) > .menu-grid {
+    width: min(100%, 640px) !important;
+    max-width: 640px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+body.portfolio-project-page main#projects .resume-summary:has(> .menu-grid) > .takeme-text {
+  margin-top: 1.25rem !important;
+  margin-bottom: .65rem !important;
+  text-align: center !important;
+}
