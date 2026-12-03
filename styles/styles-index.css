@@ -403,3 +403,11 @@ body .portfolio-path-details a.path-detail-link:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   body .portfolio-path-details a.path-detail-link { transition: none; }
 }
+
+/* Three specialties, with the original portrait centered above. */
+.identity-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 30px;}
+.identity-portrait {grid-column:1/-1;grid-row:1;justify-self:center;width:min(270px,70vw);}
+.identity-path {min-height:185px;}
+.portfolio-path-inner {grid-template-columns:repeat(3,minmax(0,1fr));}
+@media(max-width:820px){.identity-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:100%;gap:10px;}.identity-path{min-height:0;}.portfolio-path-inner{grid-template-columns:1fr;}}
+@media(max-width:560px){.identity-grid{grid-template-columns:1fr;}.identity-portrait{grid-column:1;}.identity-path{min-height:0;}}

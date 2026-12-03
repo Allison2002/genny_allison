@@ -95,3 +95,5 @@
 #collections-page .work-crosslink {margin:2.5rem 0 1rem;color:#d5e2e2;font:400 .94rem/1.6 Arial,sans-serif;}
 #collections-page .work-crosslink a,#collections-page .work-crosslink a:visited {color:#91e7e9!important;}
 @media(max-width:650px){#collections-page .work-hub-paths {grid-template-columns:1fr;}}
+
+@media(min-width:850px){#collections-page .work-hub-paths{grid-template-columns:repeat(3,minmax(0,1fr));}}
