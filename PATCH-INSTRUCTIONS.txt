@@ -1,0 +1,24 @@
+PORTFOLIO FIRST PATCH — REVIEW BEFORE COMMIT
+===========================================
+Source: uploaded master-branch portfolio files. This ZIP contains ONLY changed files.
+Apply these to the root of your local genny_allison project on portfolio-2026-redesign.
+
+Changes:
+- assets/script.js: accessible mobile toggle (Enter, Space, Escape), aria-expanded sync,
+  outside-click and resize handling; removes logging of credentials and personal data
+  from demonstration forms. Example forms remain nonfunctional by design.
+- styles/styles-global.css: visible keyboard focus and a scrollable narrow-screen menu.
+- index.html, pages/skills.html, pages/collections.html: remove a call to an undefined
+  scrollToTop function. Shared JavaScript already implements the back-to-top behavior.
+
+Important: This is a first targeted repair, not the complete responsive/layout audit.
+The existing artwork, copy, and page compositions have deliberately been preserved.
+
+Local smoke test:
+1. In VS Code use Live Server (or run: python -m http.server 5500).
+2. Open the root homepage at http://localhost:5500.
+3. Test at widths 375px, 768px, 1024px, 1440px.
+4. On mobile viewport, open/close menu, press Tab+Enter, Tab+Space, and Escape.
+5. Verify nav links and back-to-top work; look for console errors.
+6. Check pages/skills.html and pages/collections.html as well.
+7. Run git diff, git status. Do NOT push/merge/deploy until validated.

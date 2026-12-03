@@ -1,0 +1,23 @@
+PORTFOLIO — TWO PATHS + MY WORK SUBMENU
+
+Changes:
+- NEW: pages/architecture.html and pages/investigation.html
+- My Work /pages/collections.html is now an entry page with two pathway panels and your six original hand-coded projects.
+- Homepage Architect/Investigator links now open the two new pages; secondary links updated too.
+- Desktop My Work navigation stays a clickable overview link and gains a small dropdown arrow for Architecture / Investigation.
+- On mobile, Architecture and Investigation appear as indented links under My Work.
+- About, Skills, Resume and Contact HTML have navigation changes only; existing content was not rewritten.
+- styles/featured-work.css retains your latest black-white cards and matching top/bottom framing.
+- NEW styles/work-navigation.css controls the submenu.
+
+INSTALL
+1. Stay on portfolio-2026-redesign with your backup intact.
+2. Extract ZIP into the genny_allison project root, preserving paths.
+3. Replace the included files; do not overwrite assets/script.js or styles/styles-global.css.
+4. Preview with Live Server. Desktop: test My Work link, arrow dropdown and two child pages.
+5. On phone width, test hamburger, indented child links, navigation return, and cards stacking.
+6. Open homepage Architect and Investigator paths and verify they navigate to correct pages.
+7. Inspect original hand-coded project links and test browser console for errors.
+8. Do not publish until reviewed.
+
+IMPORTANT: This pack was built from the files supplied in this conversation. If you've made other unsent local edits in these HTML/CSS files, compare them before replacing. Latest original hover fix is in styles/styles-index.css and is intentionally NOT overwritten by this pack.

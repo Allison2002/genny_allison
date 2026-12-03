@@ -1,0 +1,19 @@
+PORTFOLIO CURRENT-FILES FIX — Based on your uploaded genny_allison.zip
+
+This is a replacement-files ZIP. NO PYTHON SCRIPT TO RUN.
+
+1. Back up your current genny_allison folder before installing.
+2. Open this ZIP, and copy its pages/ and styles/ folders INTO your existing genny_allison folder.
+3. Accept replacement of matching files only. Do not delete any existing folders or files.
+4. In VS Code / Live Server, hard refresh (Ctrl+Shift+R).
+
+Changes:
+- Contact page replaced with one consistent black panel and an actual Formspree form.
+- Footer 'contact me' links across site point to /pages/contact.html.
+- The updated resume PDF is linked from Contact (the PDF itself is already in your project).
+- Lightweight shared focus/image improvements added to legacy project pages without deleting their current art/design process content.
+- About, Architecture, Investigations, Resume, Skills and home content otherwise preserved.
+
+IMPORTANT: Formspree form ID xgveazlv was found in your EXISTING contact page, but its ownership and delivery have not been independently tested. Verify your Formspree account and send a test before going live.
+
+The six original project case studies are NOT fully redesigned here; they have unique structures and need a separate careful visual pass. This avoids destroying the hand-built work.

@@ -1,0 +1,1 @@
+Extract styles/project-pages-refined.css into the existing genny_allison folder and replace the old stylesheet. Commit and push to portfolio-2026-redesign to update Netlify.

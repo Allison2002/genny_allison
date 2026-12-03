@@ -1,0 +1,8 @@
+PORTFOLIO CONTENT & QA FIXES — based on genny_allison (4).zip
+
+Extract folders into your existing genny_allison directory. Replace matching files.
+The ZIP intentionally does not include your home page, styling, scripts, images, or PDFs.
+
+Changed: My Work card summaries and outdated case-study note; LuckyOS description and paused status; stale Contact meta description; a promotional phrase in Texas Remodelers; stale search descriptions on older projects; About Open Graph metadata.
+
+Validate pages/collections.html and pages/architecture.html visually in Live Server before committing. The browser's live rendering and third-party links were not tested by this file audit.

@@ -1,0 +1,52 @@
+# Portfolio technical QA and agentic readiness
+**December 3, 2026 | Baseline and implementation handoff**
+
+Target: 100 in the four Lighthouse categories on both devices where reproducible; pass applicable agentic audits. Preserve the handmade design. No production changes authorized or performed.
+
+## Evidence and limitations
+Homepage desktop report supplied by owner: Lighthouse 13.6.0, performance 100, accessibility 96, best practices 100, SEO 100, agentic 2/2; FCP 0.2s, LCP 0.3s, TBT 0ms, CLS 0.006, SI 0.3s. Mobile four scores reported as 100; mobile agentic score not supplied. No field data. Live text retrieval succeeded for 14 entry pages, but direct network access from the execution environment failed DNS resolution. No fresh Lighthouse runs were completed. Sitemap retrieval failed; this is not proof the sitemap is missing. Some retrieved pages were cached last week or four weeks ago. Verify against deployed commit before editing. All findings other than supplied homepage audit are content observations or proposed checks, not measured Lighthouse failures.
+
+## Page-level correction register
+Base URL: https://gennyallison.netlify.app
+
+| ID | Page path | Evidence/status | Correction or verification | Acceptance |
+|---|---|---|---|---|
+| H01 | / | Confirmed owner desktop audit | Expand touch targets audit and identify exact nodes. Increase hit areas to at least 24 CSS px or satisfy WCAG 2.5.8 spacing exceptions; prefer 44 px where practical. | Desktop and mobile audit passes; no overlap or layout regression. |
+| H02 | / | Confirmed owner desktop audit | Expand identical links audit. Compare accessible names and destinations; repeated links to same destination are acceptable. Clarify ambiguous names, do not remove useful links solely to satisfy a score. | Correct names and purposes, audit passes. |
+| H03 | / | Owner performance insight, not score failure | Inspect 86 KiB image savings; serve appropriate responsive AVIF/WebP variants and dimensions; do not lazy-load LCP image. | Visual quality preserved; LCP no worse. |
+| H04 | / | Owner performance insight | Inspect 60ms render-blocking estimate; defer noncritical scripts, retain essential CSS. | No flash, layout or interaction regression. |
+| H05 | / | Owner diagnostic: 17 animated elements | Inspect non-composited animation nodes; prefer transform/opacity and respect reduced motion. | Motion and design preserved; reduced-motion test passes. |
+| A01 | /pages/about | Retrieved images for hobbies have generic Image labels | Inspect actual alt attributes; use concise meaningful alt if informative or empty alt if decorative with adjacent equivalent labels. | Screen reader does not announce meaningless or redundant images. |
+| A02 | /pages/about | Owner reports issues, scores unavailable | Run both devices; inspect hero image, hobby cards, CTA spacing, heading hierarchy and contrast. | Record exact audit IDs and selectors before changes. |
+| S01 | /pages/skills | Retrieved instructions mention hover/tap/keyboard | Test each interactive skill card with Tab, Enter/Space, touch and Escape if applicable; ensure content available without hover, visible focus, correct native semantics and state. | Every card usable with keyboard and touch; no hidden focus. |
+| R01 | /pages/resume | View and download link to same PDF in retrieved text | Preserve distinct actions; label View résumé PDF (opens new tab) and Download résumé PDF; verify download behavior and PDF accessibility. | Both actions work; accessible PDF and HTML alternative. |
+| W01 | /pages/collections | Repeated Case study, View live project, Source code labels | Give each link a project-specific accessible name, retaining visible label as part of name. Verify external destinations and thumbnail alt. | Links understandable out of context. |
+| AR01 | /pages/architecture | Diagrams rendered as concatenated text in retrieval | Inspect actual DOM; use ordered lists or figure/caption and textual descriptions for hierarchy/workflow; decorative arrows aria-hidden. Check section anchor targets and focus. | Logical reading order and navigable anchors. |
+| I01 | /pages/investigation | Multiple evidence diagrams and status labels | Use semantic lists/sections; express statuses in text, not color alone. Verify anchors, contrast and mobile wrapping. | Evidence remains readable with CSS disabled and screen reader. |
+| C01 | /pages/contact | Form fields visible in retrieved text | Inspect associated labels, name/email autocomplete, email input type, required fields, error association, status announcements and keyboard submission. Test only with owner's approval for real submission. | Accessible form and accurate success/error state; no secret data exposed. |
+| P01 | /pages/project1/project1-intro | Legacy copy and Cloudinary images; grade thumbnail refers to Sports Tube | Verify thumbnail and alt describe actual Tech Trends evidence; clarify grade/design/case study links; optimize image variants. Date historical score claims. | Correct project attribution and link names. |
+| P02 | /pages/project2/project2-intro | Historical scores and Cloudinary images | Date score evidence; remove unsupported ranking/field compliance implications; inspect responsive images and repeated links. | Accurate historical claims and current audit baseline. |
+| P03 | /pages/project3/project3-intro | Grade thumbnail refers to Sports Tube; historical perfect score claim | Verify correct project screenshot and alt; distinguish lab score from field CWV; fix generic links. | Evidence correctly attributed. |
+| P04 | /pages/project4/project4-intro | Grade thumbnail refers to Sports Tube | Verify actual image, replace incorrect evidence or alt; preserve work-in-progress status; inspect image delivery. | Correct project-specific evidence. |
+| P05 | /pages/project5/project5-the-design | Hero alt describes sports blog; two final-look links resolve to same extracted destination | Correct alt to actual Parent Tech Support image; verify article/video destinations separately; label each link by purpose. | Correct alt and intended destination for both links. |
+| P06 | /pages/project6/project6-the-design | Hero alt describes Parent Tech Support sports blog | Replace inaccurate alt with actual Mario Race description or empty alt if decorative; test motion preference and external demo. | Correct alt; reduced-motion support where animation exists. |
+| L01 | Project 1–4 linked grade/design/case study pages | Additional routes discovered by link labels; exact URLs to be inventoried by runner | Audit each route individually; inspect large screenshots, alt, captions, historical performance claims, legacy navigation and shared footer. | Each discovered HTML URL has two saved reports. |
+| L02 | Legacy project templates | Older SEO-specialist positioning observed on projects 1–5 | Optional editorial change: align footer/CTA with current technical systems identity without rewriting historical project scope. Separate from performance fixes. | Consistent positioning and accurate claims. |
+
+## Shared implementation and agentic browsing
+- Establish one canonical URL per HTML page; verify HTTP status, redirects, canonical tags, robots directives and sitemap inclusion. Do not infer missing metadata from text extraction. Include only canonical public URLs in sitemap.
+- Ensure a single descriptive main heading, main landmark, navigation landmark, skip link, logical headings, visible focus, and native links/buttons. Avoid redundant ARIA. Check contrast, 200% zoom, 320px reflow, keyboard and reduced motion.
+- Use descriptive internal links, stable section IDs, readable server-delivered HTML, explicit project names and evidence/status labels. Verify meaningful content is available without JS; do not hide essential information in hover-only cards.
+- Validate existing JSON-LD. Consider accurate Person, WebSite, ProfilePage (About if appropriate), and BreadcrumbList only where supported by visible content; do not invent credentials, ratings or results. Structured data is not a guarantee of AI citations.
+- Homepage agentic browsing already passes 2/2 applicable checks. Capture actual audit IDs on every page; N/A is not a failure. Do not add WebMCP tools just to increase the count. A read-only portfolio does not need agent actions; if future tools are useful, define narrow schemas, explicit consent for contact submission, and no sensitive data exposure. llms.txt is optional and not a proven ranking requirement.
+- Review Netlify response headers: CSP (start report-only and test Cloudinary/fonts/forms), frame-ancestors or X-Frame-Options, nosniff, Referrer-Policy. COOP and Trusted Types only after compatibility testing. These were recommendations, not failed scored audits in the supplied report. Do not blindly deploy restrictive headers.
+
+## Execution and sign-off
+1. Run included PowerShell script from your Windows computer with Node.js installed and Chrome/Edge available (Lighthouse may need Chrome). It crawls same-origin HTML links and sitemap, runs desktop/mobile audits sequentially and saves raw JSON, summary and issue CSVs. Review crawl errors and coverage; JS-only links and unlinked pages may require manual inventory. The script is provided unexecuted because this environment cannot reach the site directly.
+2. Save baseline reports against commit b74681d if that is the deployed commit; otherwise record actual deploy SHA. Use the same Lighthouse version/configuration for comparisons. Local CLI results may differ from PSI 13.6.0; compare like-for-like and rerun PSI for final evidence.
+3. Fix shared components first, then page-specific defects. Make small commits on portfolio-2026-redesign. Review diff and deploy preview; do not alter content or design unnecessarily.
+4. Re-run every URL on both devices. Repeat variable performance tests three times, report median and range. Record before/after scores, selectors, change commit, manual checks and unresolved issues. Verify actual agentic category availability; never substitute a score when missing.
+5. Target 100/100 but do not guarantee perfect scores or claim WCAG compliance from Lighthouse alone. Preserve real usability, security and design over cosmetic score chasing.
+
+## Sources
+Owner-supplied PageSpeed report, Dec 3 2026; retrieved public pages listed above. Reference tools: https://pagespeed.web.dev/ ; https://developer.chrome.com/docs/lighthouse/overview/ ; https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html ; https://validator.schema.org/ .
